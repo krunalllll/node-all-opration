@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Culinary Circle</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="card-panel">
+            <div class="page-header" style="margin-bottom: 2rem;">
+                <h1 style="font-size: 2.2rem;"><%= title %></h1>
+                <p>Provide details about your recipe to share the culinary experience.</p>
+            </div>
+
+            <form action="<%= recipe ? '/recipes/edit/' + recipe._id : '/recipes/add' %>" method="POST">
+                <div class="form-group">
+                    <label for="title">Recipe Title</label>
+                    <input type="text" id="title" name="title" class="form-control" placeholder="E.g., Spaghetti Carbonara" value="<%= recipe ? recipe.title : '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Short Description</label>
+                    <input type="text" id="description" name="description" class="form-control" placeholder="Briefly describe this dish (e.g., A classic creamy Italian pasta dish)" value="<%= recipe ? recipe.description : '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Image URL</label>
+                    <input type="url" id="image" name="image" class="form-control" placeholder="E.g., https://images.unsplash.com/photo-..." value="<%= recipe ? recipe.image : '' %>">
+                    <small style="color: var(--text-muted); font-size: 0.8rem; display: block; margin-top: 0.25rem;">
+                        Provide a URL to a food photo, or leave it blank to use our delicious default culinary cover!
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="ingredients">Ingredients (One per line or comma-separated)</label>
+                    <textarea id="ingredients" name="ingredients" class="form-control" rows="5" placeholder="E.g.,&#10;200g Spaghetti&#10;100g Guanciale or Pancetta&#10;2 large eggs&#10;50g Pecorino Romano cheese" required><%= recipe ? recipe.ingredients : '' %></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Instructions (Step-by-step preparation)</label>
+                    <textarea id="instructions" name="instructions" class="form-control" rows="8" placeholder="E.g.,&#10;1. Cook pasta in boiling salted water.&#10;2. Fry the pancetta in a pan until crispy.&#10;3. Whisk eggs and cheese in a bowl.&#10;4. Drain pasta, combine with pancetta, remove from heat, and quickly stir in egg mixture." required><%= recipe ? recipe.instructions : '' %></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;"><%= recipe ? 'Save Changes' : 'Publish Recipe' %></button>
+                    <a href="/" class="btn btn-secondary" style="background-color: #6b5e5c;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Culinary Circle. Made for Node.js <span>Practical Exam</span></p>
+    </footer>
+
+</body>
+</html>

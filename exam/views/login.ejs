@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Culinary Circle</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <div class="container">
+        <div class="auth-wrapper">
+            <div class="card-panel">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Log in to access your culinary dashboard and recipes.</p>
+                </div>
+
+                <% if (error) { %>
+                    <div class="error-msg"><%= error %></div>
+                <% } %>
+
+                <form action="/login" method="POST">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+                </form>
+
+                <div class="form-footer">
+                    New to Culinary Circle? <a href="/register">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Culinary Circle. Made for Node.js <span>Practical Exam</span></p>
+    </footer>
+
+</body>
+</html>
